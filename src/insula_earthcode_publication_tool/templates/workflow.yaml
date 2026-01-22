@@ -1,0 +1,54 @@
+---
+# Unique identifier for the workflow STAC item
+id: cool-project-workflow
+
+# Core workflow metadata
+title: Workflow to analyze Cool Project   # A concise, descriptive title of the workflow
+description: The first workflow able to process images from Cool Project  # A summary of what the workflow does
+project: cool-project-id                  # Project ID associated with the workflow
+project-title: CoolProjectTitle           # Title of associated project
+formats:                                  # Output formats of the workflow (e.g., GeoTIFF).
+- GeoTIFF
+- PNG
+keywords:                                 # Array of keywords to support discoverability (e.g., agriculture, crops).
+- keyword1
+- keyword2
+- keyword3...
+license: proprietary                      # License for the workflow
+version: '1.0'                            # The version number of the workflow
+
+# List of individuals or organizations associated with the workflow. Each contact may include name, email, and roles such as technical_officer or consortium_member.
+contacts:
+- name: Technical Officer
+  roles:
+    - technical_officer
+  emails:
+    - t_o_mail@mail.com
+    - t_o_alt_mail@mail.com
+- name: Consortium Member 1
+  roles:
+  - consortium_member
+- name: Consortium Member 2
+  roles:
+    - consortium_member
+
+# Array of themes the workflow relates to. Each entry includes a concepts array with IDs (e.g., 'land') and a scheme URL.
+themes:
+  - land
+  - atmosphere
+  - cryosphere
+  - magnetosphere-ionosphere
+  - oceans
+  - solid-earth
+
+# Define links, link relations and link titles: links to public repository where the workflow codebase can be found, to service used to run the workflow etc.
+links:
+- rel: jupyter-notebook
+  href: https://raw.githubusercontent.com/MyProject/My-Project/refs/tags/..
+  title: Jupyter Notebook
+- rel: git
+  href: https://github.com/MyProject/MyProject.git
+  title: Git source repository
+- rel: service
+  href: https://myplatform.com
+  title: Service Used To Run The Workflow
