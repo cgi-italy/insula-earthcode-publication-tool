@@ -1,8 +1,10 @@
 import os
+from datetime import datetime
+
 import pystac
 import yaml
-from datetime import datetime
-from logger import log
+
+from insula_earthcode_publication_tool.logger import log
 
 
 def _add_themes(collection, themes_to_add):

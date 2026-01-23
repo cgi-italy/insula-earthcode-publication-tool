@@ -1,8 +1,10 @@
 import os
-import yaml
 import json
 from datetime import datetime
-from logger import log
+
+import yaml
+
+from insula_earthcode_publication_tool.logger import log
 
 
 def create_workflow_collection(workflow_id, workflow_title,

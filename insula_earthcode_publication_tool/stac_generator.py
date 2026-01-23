@@ -1,11 +1,20 @@
 import argparse
 import os
-import project_generator
-import workflow_generator
-from logger import log
+
+from insula_earthcode_publication_tool import project_generator, workflow_generator
+from insula_earthcode_publication_tool.logger import log
 
 
 def generate_stac(project=None, workflow=None, target=os.getcwd()):
+    """
+    Generates the requested STAC json files at the desired target directory.
+    If the folder does not exist it will be created.
+    If no folder is specified the PWD where the program is run will be selected.
+
+    :param project: Path to the Project YAML template, if empty no Project STAC will be generated
+    :param workflow: Path to the Workflow YAML template, if empty no Workflow STAC will be generated
+    :param target: target directory where the templates will be generated.
+    """
     if target is None:
         log.warning("No target folder specified, the STAC jsons will be generated in the PWD")
         target = os.getcwd()
