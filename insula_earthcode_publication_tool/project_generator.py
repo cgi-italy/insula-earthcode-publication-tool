@@ -94,14 +94,13 @@ def _create_project_collection(project_id, project_title, project_description,
         pystac.Link(rel="root", target="../../catalog.json", media_type="application/json",
                     title="Open Science Catalog"),
         pystac.Link(rel="parent", target="../catalog.json", media_type="application/json", title="Projects"),
-        # pystac.Link(rel="self", target=f"https://esa-earthcode.github.io/open-science-catalog-metadata/projects/{
-        # project_id}/collection.json", media_type="application/json"),
+        pystac.Link(rel="self", target=f"https://esa-earthcode.github.io/open-science-catalog-metadata/projects/{project_id}/collection.json", media_type="application/json"),
     ])
 
     return collection
 
 
-def analyze_template_and_create_project_stac(project_yaml, target):
+def create_project_stac_from_template(project_yaml, target):
     with open(project_yaml, 'r') as file:
         data = yaml.safe_load(file)
 

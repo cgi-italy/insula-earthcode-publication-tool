@@ -2,7 +2,5 @@
 __pycache__
 opt
 test
-project_collection.json
 .bumpversion.cfg
 .gitlab-ci.yml
-pyproject.toml

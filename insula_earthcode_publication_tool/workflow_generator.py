@@ -47,14 +47,17 @@ def create_workflow_collection(workflow_id, workflow_title,
                 "type": "application/json",
                 "title": "Workflows"
             },
-
             {
                 "rel": "related",
                 "href": f"../../projects/{workflow_project}/collection.json",
                 "type": "application/json",
                 "title": f"Project: {workflow_project_title}"
             },
-
+            {
+                "rel": "self",
+                "href": f"https://esa-earthcode.github.io/open-science-catalog-metadata/workflows/{workflow_id}/record.json",
+                "type": "application/json"
+            }
         ]
 
     }
@@ -62,7 +65,7 @@ def create_workflow_collection(workflow_id, workflow_title,
     return collection
 
 
-def analyze_template_and_create_workflow_stac(project_yaml, target):
+def create_workflow_stac_from_template(project_yaml, target):
     with open(project_yaml, 'r') as file:
         data = yaml.safe_load(file)
 
