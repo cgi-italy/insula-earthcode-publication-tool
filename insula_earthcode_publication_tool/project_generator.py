@@ -90,6 +90,8 @@ def _create_project_collection(project_id, project_title, project_description,
     )
 
     # Add pre-determined links
+    collection.remove_links(rel="root")
+
     collection.add_links([
         pystac.Link(rel="root", target="../../catalog.json", media_type="application/json",
                     title="Open Science Catalog"),
@@ -142,8 +144,6 @@ def create_project_stac_from_template(project_yaml, target):
     _add_contacts(collection, project_contacts)
 
     collection.validate()
-
-    print(collection)
 
     # save this file and copy it to the catalog/projects/{project}/collection.json
     collection.save_object(dest_href=os.path.join(target, 'project_collection.json'))

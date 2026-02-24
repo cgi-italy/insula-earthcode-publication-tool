@@ -3,11 +3,11 @@ import os
 import shutil
 from importlib import resources
 
-from insula_earthcode_publication_tool import project_generator, workflow_generator, experiment_generator
+from insula_earthcode_publication_tool import project_generator, workflow_generator, experiment_generator, product_generator
 from insula_earthcode_publication_tool.logger import log
 
 
-def generate_stac(project=None, workflow=None, experiment=None, target=os.getcwd()):
+def generate_stac(project=None, workflow=None, experiment=None, product=None, target=os.getcwd()):
     """
     Generates the requested STAC json files at the desired target directory.
     If the folder does not exist it will be created.
@@ -16,7 +16,8 @@ def generate_stac(project=None, workflow=None, experiment=None, target=os.getcwd
     :param project: Path to the Project YAML template, if empty no Project STAC will be generated
     :param workflow: Path to the Workflow YAML template, if empty no Workflow STAC will be generated
     :param experiment: Path to the Experiment YAML template, if empty no Experiment STAC will be generated
-    :param target: target directory where the templates will be generated.
+    :param product: Path to the Product YAML template, if empty no Product STAC will be generated
+    :param target: target directory where the STAC json will be created.
     """
     if target is None:
         log.warning("No target folder specified, the STAC jsons will be generated in the PWD")
@@ -39,26 +40,32 @@ def generate_stac(project=None, workflow=None, experiment=None, target=os.getcwd
             shutil.copy(path, target)
         with resources.as_file(resources.files("insula_earthcode_publication_tool").joinpath("templates").joinpath("experiment_input.yaml")) as path:
             shutil.copy(path, target)
+    if product is not None:
+        log.info("Generating Product STAC json at \"" + target + "\"")
+        product_generator.create_product_stac_from_template(product, target)
 
-    if project is None and workflow is None and experiment is None:
-        log.warning("Neither project, workflow or experiment selected."
-                    "Run again with those options to produce the STAC jsons.")
+    if project is None and workflow is None and experiment is None and product is None:
+        log.warning("No template provided."
+                    "Run again with at least a provided template to produce the relative STAC json."
+                    "For additional help invoke with -h.")
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("-p", "--project", type=str,
-                        help="Project YAML template")
+                        help="Project YAML template location")
     parser.add_argument("-w", "--workflow", type=str,
-                        help="Workflow YAML template")
+                        help="Workflow YAML template location")
     parser.add_argument("-e", "--experiment", type=str,
-                        help="Experiment YAML template")
+                        help="Experiment YAML template location")
+    parser.add_argument("-o", "--product", type=str,
+                        help="Product YAML template location")
     parser.add_argument("-t", "--target", type=str,
                         help="The target location where the STAC jsons will be created.")
 
     args = parser.parse_args()
 
-    generate_stac(args.project, args.workflow, args.experiment, args.target)
+    generate_stac(args.project, args.workflow, args.experiment, args.product, args.target)
 
 
 if __name__ == "__main__":

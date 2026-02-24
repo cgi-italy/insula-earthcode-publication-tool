@@ -53,7 +53,7 @@ def create_experiment_collection(experiment_id, experiment_title,
             },
             {
                 "rel": "related",
-                "href": f"../../workflows/{experiment_workflow}/collection.json",
+                "href": f"../../workflows/{experiment_workflow}/record.json",
                 "type": "application/json",
                 "title": f"Workflow: {experiment_workflow_title}"
             },
